@@ -1,0 +1,23 @@
+name: Hello World Workflow
+
+# This workflow runs on every push to any branch
+on:
+  push:
+
+jobs:
+  # Define a job called "say-hello"
+  say-hello:
+    # Use Ubuntu as the runner (virtual machine)
+    runs-on: ubuntu-latest
+    
+    steps:
+      # Step 1: Check out the code
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      # Step 2: Run a simple Python script
+      - name: Run Hello World
+        run: |
+          echo "Hello, World!"
+          echo "This is my first GitHub Actions workflow!"
+          echo "The commit that triggered this: ${{ github.sha }}"
